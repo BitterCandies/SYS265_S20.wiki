@@ -6,9 +6,9 @@ Configured and set up a new vm environment. Dealt with fw01, ad01, wks01, and mg
 Wks01 has 10.0.5.100 with a /24 and gateway of 10.0.5.2. The usual hostname. Local admin added at tao.zimm with usual password. On firewall wiz, renamed fw01 to usual with domain, dns server of 8.8.8.8, unchecked block RFC1918 private networks. Password was not changed. Ad01 is on lan with wks01. 10.0.5.5/24. Gateway and dns 10.0.5.2. Computer name is normal, windows updates manually. 
 ON ad01, use powershell to INSTALL ACTIVE DIRECTORY and create a forest with the usual domain name.
 
-**Install-WindowsFeature AD-Domain-Services -IncludeManagementTools**
+`Install-WindowsFeature AD-Domain-Services -IncludeManagementTools`
 
-**Install-ADDSForest -DomainName tao.local**
+`Install-ADDSForest -DomainName tao.local`
 
 Join wks01 to the domain with named domain user. This will require making a named domain user. Users were probably created on ad01, wks01, and mgmt01.
 
@@ -18,15 +18,15 @@ Add ad01 to the list of servers. Create a normal and domain admin user on mgmt01
 
 ### Note Commands
 
-**Get-ADComputer -Filter**
+`Get-ADComputer -Filter`
 
-**Get-ADUser -Filter 'Name -like "tao.zimm"' -Properties MemberOf**
+`Get-ADUser -Filter 'Name -like "tao.zimm"' -Properties MemberOf`
 
-**Get-DnsClientServerAddress**
+`Get-DnsClientServerAddress`
 
-**Get-DnsServerResourceRecord -ZoneName tao.local -ComputerName ad01-hermione -RRType A**
+`Get-DnsServerResourceRecord -ZoneName tao.local -ComputerName ad01-hermione -RRType A`
 
-**Get-DnsServerResourceRecord -ZoneName 5.0.10.in-addr.arpa -ComputerName ad01-hermione -RRType PTR**
+`Get-DnsServerResourceRecord -ZoneName 5.0.10.in-addr.arpa -ComputerName ad01-hermione -RRType PTR`
 
 ## [1-23-2020 Network Management](https://docs.google.com/document/d/1VHHQ_2lZAH-VnfoLVcbTTG_sHfOVUyc4q-iPNFObHqM/edit?usp=sharing)
 
@@ -34,35 +34,35 @@ Web01 was set up with an ip of 10.0.5.200. It was given the usual hostname and h
 
 Nmon01 is configured with the ip of 10.0.5.11 with a 10.0.5.2 gateway and 10.0.5.5 dns. Added it to the domain with the proper hostname. Added the dns on ad01. Added sudo-user, disabled root ssh using vi on the config file. Used SSH from mgmt01. Installed SNMP client on nmon01 via ssh from mgmt01. 
 
-**yum install net-snmp-utils**
+`yum install net-snmp-utils`
 
-**snmpwalk -Os -c SYS265 -v2c fw01-tao system**
+`snmpwalk -Os -c SYS265 -v2c fw01-tao system`
 
 SSH'd to web01 and downloaded snmp onto it.
 
-**yum install net-snmp-utils net-snmp**
+`yum install net-snmp-utils net-snmp`
 
 Moved the default configuration snmp file to the directory 'stuff' on the root home (~). Created a new snmp.conf in the /etc/snmp/snmp.conf and wrote the following lines:
 
-**com2sec myNetwork 10.0.5.0/24 SYS265**
+`com2sec myNetwork 10.0.5.0/24 SYS265`
 
-**group myROGroup v2c myNetwork**
+`group myROGroup v2c myNetwork`
 
-**view all included .1 80**
+`view all included .1 80`
 
-**access myROGroup "" any noauth exact all none none**
+`access myROGroup "" any noauth exact all none none`
 
 Enabled and started snmpd. Allowed 161/udp through the firewall permanently. Installed SNMP Service **Feature** on ad01 using Server manager on mgmt. Also added the SNMP Tools **Feature** from the Remote Admin Feature. Went on ad01 and changed the firewall rules to allow Remote Event Log Management.
 
-**Set-NetFirewallRule -DisplayGroup "Remote Event Log Management" -Enabled True**
+`Set-NetFirewallRule -DisplayGroup "Remote Event Log Management" -Enabled True`
 
 By using remote computer management to ad01 from mgmt01, went down into the services & applications > services > Security, added SYS265 as a read only community name. Accepted SNMP packets from nmon01-tao. Restarted the SNMP service on ad01. 
 
-**snmpwalk -Os -c SYS265 -v2c ad01-tao | wc -l**
+`snmpwalk -Os -c SYS265 -v2c ad01-tao | wc -l`
 
 That lists all of the snmp info available for ad01. Used tcpdump to see packets.
 
-**tcpdump -i ens192 port 161 -c10 -AAA**
+`tcpdump -i ens192 port 161 -c10 -AAA`
 
 In order to use tcp dump, must open it for listening and then do the snmpwalk from nmon to ad01.
 
@@ -70,19 +70,43 @@ In order to use tcp dump, must open it for listening and then do the snmpwalk fr
 
 Worked with CentOS 8 and learned about some differences between it and CentOS 7. It was configured with 10.0.5.123 as the initial IP address. SSH Remote Root login was turned to false and a named sudo user was created for initial start up. Used nmcli to edit the ethernet connection.
 
-**nmcli con edit ens192**
+`nmcli con edit ens192`
 
 Upon doing this, entered the nmcli command line (that's what it stands for, after all).
 
-**remove ipv4.address 10.0.5.123/24**
+`remove ipv4.address 10.0.5.123/24`
 
-**set ipv4.address 10.0.5.234/24**
+`set ipv4.address 10.0.5.234/24`
 
-**save**
+`save`
 
-**quit**
+`quit`
 
 Confirmed the nmcli edit went smoothly using nmtui (just to check). Activated the cockpit web console as told to from the screenshot at the beginning of the lab.
 
-**systemctl enable --now cockpit.socket**
+`systemctl enable --now cockpit.socket`
 
+Made sure cockpit is getting through the centos8 firewall and then connected to it via wks01 with a url. It's just the usual http with the ip and then the port of 9090 because that's what Cockpit uses.
+
+Once connected, joined the test system to tao.local via realmd. Initially made sure the following were installed.
+relamd sssd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation. Followed the computingforgeeks.com How To Join CentOS 8 system to AD Domain. Used realmd to join to tao.local (or whatever it was)
+
+`realm join tao.local -U tao.zimm-mgmtadm`
+
+Now that it's joined, added the Domain Admins group to the sudoers by editing the sudoers file via:
+
+`visudo`
+
+Visudo uses vi to edit the sudoers file (it is directed to edit it that way). Go down to where wheel allows users to use all commands and add beneath the "%wheel ALL=(ALL) ALL" a similar addition:
+
+`%domain\ admins@tao.local ALL=(ALL) ALL`
+
+Now domain admins can become root. Downloaded the cockpit-dashboard via 
+
+`yum -y install cockpit-dashboard`
+
+on the centos8 vm. In order to add other devices onto the dashboard, install cockpit on those devices.
+
+`yum -y install cockpit`
+
+Used web01 as a test device to add. Cockpit dashboard now monitors it.
