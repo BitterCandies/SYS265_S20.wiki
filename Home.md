@@ -110,3 +110,5 @@ on the centos8 vm. In order to add other devices onto the dashboard, install coc
 `yum -y install cockpit`
 
 Used web01 as a test device to add. Cockpit dashboard now monitors it.
+
+"nmcli" finding the correct syntax for the nmcli commands was interesting. Clearly it's probably an efficient way to actually change network configuration and it would be useful to learn more about changing connections and such. Cockpit clearly has a lot of potential uses and it would be fun to explore what that can do. It downloaded on CentOS 7 so I'm simply guessing that CentOS 7 simply doesn't come with it but CentOS 8 does. I also wouldn't mind learning more about realmd rather than just following basic instructions. I have a vague understanding of it but from what I'm guessing, there's more to it than just joining a domain.
