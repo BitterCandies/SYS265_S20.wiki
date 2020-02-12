@@ -2,7 +2,7 @@
 
 ## [1-17-2020 Lab00 - Routing and Windows](https://docs.google.com/document/d/1C05LtQ3G426Wxt2cS9AJryeQVPx1M1WYaPGjbAeB38E/edit?usp=sharing)
 
-Through this lab, we configure and set up a new vm environment. We deal with fw01, ad01, wks01, and mgmt01. Fw01 is set up as usual with one NetAdapt on LAN and another on WAN. WAN received the ip of 10.0.7.64 and LAN received the ip of 10.0.5.2, both with a netmask of 24.
+Configured and set up a new vm environment. Dealt with fw01, ad01, wks01, and mgmt01. Fw01 is set up as usual with one NetAdapt on LAN and another on WAN. WAN received the ip of 10.0.7.64 and LAN received the ip of 10.0.5.2, both with a netmask of 24.
 Wks01 has 10.0.5.100 with a /24 and gateway of 10.0.5.2. The usual hostname. Local admin added at tao.zimm with usual password. On firewall wiz, renamed fw01 to usual with domain, dns server of 8.8.8.8, unchecked block RFC1918 private networks. Password was not changed. Ad01 is on lan with wks01. 10.0.5.5/24. Gateway and dns 10.0.5.2. Computer name is normal, windows updates manually. 
 ON ad01, use powershell to INSTALL ACTIVE DIRECTORY and create a forest with the usual domain name.
 
@@ -18,9 +18,9 @@ Add ad01 to the list of servers. Create a normal and domain admin user on mgmt01
 
 ### Note Commands
 
-**Get-ADComputer -Filter ***
+**Get-ADComputer -Filter**
 
-**Get-ADUser -Filter 'Name -like "tao.zimm*"' -Properties MemberOf**
+**Get-ADUser -Filter 'Name -like "tao.zimm"' -Properties MemberOf**
 
 **Get-DnsClientServerAddress**
 
@@ -44,13 +44,13 @@ SSH'd to web01 and downloaded snmp onto it.
 
 Moved the default configuration snmp file to the directory 'stuff' on the root home (~). Created a new snmp.conf in the /etc/snmp/snmp.conf and wrote the following lines:
 
-_com2sec myNetwork 10.0.5.0/24 SYS265_
+**com2sec myNetwork 10.0.5.0/24 SYS265**
 
-_group myROGroup v2c myNetwork_
+**group myROGroup v2c myNetwork**
 
-_view all included .1 80_
+**view all included .1 80**
 
-_access myROGroup "" any noauth exact all none none_
+**access myROGroup "" any noauth exact all none none**
 
 Enabled and started snmpd. Allowed 161/udp through the firewall permanently. Installed SNMP Service **Feature** on ad01 using Server manager on mgmt. Also added the SNMP Tools **Feature** from the Remote Admin Feature. Went on ad01 and changed the firewall rules to allow Remote Event Log Management.
 
@@ -65,3 +65,24 @@ That lists all of the snmp info available for ad01. Used tcpdump to see packets.
 **tcpdump -i ens192 port 161 -c10 -AAA**
 
 In order to use tcp dump, must open it for listening and then do the snmpwalk from nmon to ad01.
+
+## [02-12-2020 Testing New OS](https://docs.google.com/document/d/1zFzxaBlJdGU0EGkP8wJw5P0H391F4x3VKebwqTg4D1A/edit?usp=sharing)
+
+Worked with CentOS 8 and learned about some differences between it and CentOS 7. It was configured with 10.0.5.123 as the initial IP address. SSH Remote Root login was turned to false and a named sudo user was created for initial start up. Used nmcli to edit the ethernet connection.
+
+**nmcli con edit ens192**
+
+Upon doing this, entered the nmcli command line (that's what it stands for, after all).
+
+**remove ipv4.address 10.0.5.123/24**
+
+**set ipv4.address 10.0.5.234/24**
+
+**save**
+
+**quit**
+
+Confirmed the nmcli edit went smoothly using nmtui (just to check). Activated the cockpit web console as told to from the screenshot at the beginning of the lab.
+
+**systemctl enable --now cockpit.socket**
+
