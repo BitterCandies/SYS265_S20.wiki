@@ -210,3 +210,17 @@ volumes:
 </pre>
 
 Ran `docker-compose up -d` via ssh session. Once that completed, returned to command-line and ran `docker-compose up` and then opened the wordpress up on chrome as: `http://` + `docker01-tao:8000` and set everything up in there as I wished.
+
+### Docker ###
+
+Docker commonly used commands that I learned about:
+
+`docker-compose -f stack.yml up` this mostly just focuses on the docker-compose file that is used, commonly named stack.yml
+
+`docker container ls -a` lists all of the existing containers, including ones that are not running
+
+`docker image ls` lists all of the downloaded docker images
+
+`docker container rm -container name-` removes the named container, if you use docker container rm and hit tab, it will list the ones you can remove
+
+`docker image rm -image name-` same as the docker container rm.
