@@ -36,7 +36,8 @@ echo "ALL YOUR CODE GOES HERE"
 Pushed all of the new changes (the new directories plus secure-ssh.sh). Created a new RSA keypair.
 
 `ssh-keygen -t rsa -C "sys265"`
-When asked what file in which to save the key, just hit enter, and then when asked what passphrase, just hit enter twice. The public key was then copied to the repo's linux/public-keys directory. Added, committed, pushed. 
+
+When asked what file in which to save the key, just hit enter, and then when asked what passphrase, just hit enter twice. The public key was then copied to the repo's linux/public-keys directory. Moving the public key into the home directory of the new user allowed for them to ssh into web01 without their password. Added, committed, pushed. 
 
 Pulled the changes to the mgmt01 and docker01 repos so everything was in sync again. Created a script called testscript.ps in the tao home directory (outside of the repo) with the following commands:
 
