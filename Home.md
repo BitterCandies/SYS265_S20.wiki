@@ -9,3 +9,5 @@
 ### [Docker Lab](https://github.com/BitterCandies/SYS265_S20/wiki/Docker-Lab)
 
 ### [Git & Linux SSH Script](https://github.com/BitterCandies/SYS265_S20/wiki/Git-&-Linux-SSH-Script)
+
+### [Automation with Ansible](https://github.com/BitterCandies/SYS265_S20/wiki/Automation-with-Ansible)
