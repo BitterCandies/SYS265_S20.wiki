@@ -109,3 +109,9 @@ Run that by typing `ansible-playbook -i inventory.txt roles/windows_software.yml
 `ansible-galaxy install random-role -p roles/`
 
 `ansible all -m ping -i inventory.txt`
+
+## Ansible files
+
+### [Ansible Inventory.txt](https://github.com/BitterCandies/SYS265_S20/wiki/Ansible-Inventory.txt)
+
+### [Ansible Playbooks](https://github.com/BitterCandies/SYS265_S20/wiki/Ansible-Playbooks)
