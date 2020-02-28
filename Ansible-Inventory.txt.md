@@ -1,0 +1,14 @@
+<pre>
+[apache]
+ansible01-tao
+[webmin]
+ansible02-tao
+[windows]
+mgmt01-tao
+[windows:vars]
+ansible_user=tao.zimm-mgmtadm@tao.local
+ansible_connection=winrm
+ansible_winrm_server_cert_validation=ignore
+ansible_winrm_transport=ntlm
+ansible_winrm_port=5986
+</pre>
