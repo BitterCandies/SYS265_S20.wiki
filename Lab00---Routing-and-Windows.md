@@ -1,7 +1,7 @@
 ## [1-17-2020 Lab00 - Routing and Windows](https://docs.google.com/document/d/1C05LtQ3G426Wxt2cS9AJryeQVPx1M1WYaPGjbAeB38E/edit?usp=sharing)
 
-Configured and set up a new vm environment. Dealt with fw01, ad01, wks01, and mgmt01. Fw01 is set up as usual with one NetAdapt on LAN and another on WAN. WAN received the ip of 10.0.7.64 and LAN received the ip of 10.0.5.2, both with a netmask of 24.
-Wks01 has 10.0.5.100 with a /24 and gateway of 10.0.5.2. The usual hostname. Local admin added at tao.zimm with usual password. On firewall wiz, renamed fw01 to usual with domain, dns server of 8.8.8.8, unchecked block RFC1918 private networks. Password was not changed. Ad01 is on lan with wks01. 10.0.5.5/24. Gateway and dns 10.0.5.2. Computer name is normal, windows updates manually. 
+Configure and set up a new vm environment. Deal with fw01, ad01, wks01, and mgmt01. Fw01 is set up as usual with one NetAdapt on LAN and another on WAN. WAN receives the ip of 10.0.7.64 and LAN receives the ip of 10.0.5.2, both with a netmask of 24.
+Wks01 has 10.0.5.100 with a /24 and gateway of 10.0.5.2. The usual hostname. Local admin at tao.zimm with usual password. On firewall wiz, rename fw01 to usual with domain, dns server of 8.8.8.8, uncheck block RFC1918 private networks. Password is not changed. Ad01 is on lan with wks01. 10.0.5.5/24. Gateway and dns 10.0.5.2. Computer name is normal, windows updates manually. 
 ON ad01, use powershell to INSTALL ACTIVE DIRECTORY and create a forest with the usual domain name.
 
 `Install-WindowsFeature AD-Domain-Services -IncludeManagementTools`
