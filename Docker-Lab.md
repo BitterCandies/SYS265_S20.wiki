@@ -1,10 +1,10 @@
 ## [2-18-2020 Docker Lab](https://docs.google.com/document/d/1EL3e-lhlQZFOhXllYvIzKGfUN-jaO0EWBKMb-JfPT1Q/edit?usp=sharing) ##
 
-Set up docker01 with the basic configuration (LAN, 10.0.5.12, docker01-tao). In order to network the device, went to 50-cloud-init.yaml, which is under the netplan directory.
+Set up docker01 with the basic configuration (LAN, 10.0.5.12, docker01-tao). In order to network the device, go to 50-cloud-init.yaml, which is under the netplan directory.
 
 `vi /etc/netplan/50-cloud-init.yaml`
 
-Then edited the .yaml to look like:
+Then edit the .yaml to look like:
 
 <pre>
 network:
@@ -19,11 +19,11 @@ network:
      version: 2
 </pre>
 
-If wasn't added to the dns server on its own, made a manual A record with a PTR. Created a named sudo user by doing so as usual but instead of -aG wheel, used -aG sudo. Also added the user to the docker group, which allows it to run any docker command without being/using sudo. Changed the hostname by running:
+If wasn't added to the dns server on its own, make a manual A record with a PTR. Create a named sudo user by doing so as usual but instead of `-aG wheel`, used `-aG sudo`. Also add the user to the docker group, which allows it to run any docker command without being/using sudo. Change the hostname by running:
 
 `hostnamectl docker01-tao`
 
-`vi /etc/hostname` and then just added my hostname.
+`vi /etc/hostname` and then just add the hostname.
 
 It never changed the hostname back, the hosts file was not edited. Unsure if that will be needed in the future*
 
@@ -31,7 +31,7 @@ _*If it needs it, I'll update this later._
 
 `vi /etc/ssh/sshd_config`
 
-Edited the file by uncommenting PermitRootLogin and replacing the text after it with 'no'. SSH'd into docker01-tao using the named sudo user. Followed the steps from DigitalOcean to install Docker. It was more useful to do all of this on an ssh session because if I ran a docker command in the centos8 vm, the cursor would 'hang' after the command, which meant it wouldn't return to the base command-line. (Ctrl+C, exit, quit, and clear DO NOT work to escape it, I had to reboot the whole thing).
+Edit the file by uncommenting `PermitRootLogin` and replacing the text after it with 'no'. SSH into docker01-tao using the named sudo user. Follow the steps from DigitalOcean to install Docker. It was more useful to do all of this on an ssh session because if I ran a docker command in the centos8 vm, the cursor would 'hang' after the command, which meant it wouldn't return to the base command-line. (Ctrl+C, exit, quit, and clear DID NOT work to escape it, I had to reboot the whole thing).
 
 `sudo apt update`
 
@@ -51,17 +51,17 @@ Edited the file by uncommenting PermitRootLogin and replacing the text after it 
 
 Docker commands work as so: `docker [option] [command] [arguments]` and to view all of the available subcommands, type `docker`. You can view available sub-command options by doing `docker [sub-command] --help` and to view system-wide information about Docker, use `docker info`. To see the docker version, do `docker version`.
 
-Ran `docker run hello-world` and then installed docker-compose. Just did `apt install docker-compose`. 
+Run `docker run hello-world` and then install docker-compose. Just did `apt install docker-compose`. 
 
-Ran `docker run --rm archlinux:latest /bin/echo "HELLO SYS265"`, which runs the echo command with the message HELLO SYS265 and then deletes the container it just created. I then ran `docker images` which lists the images on docker01.
+Run `docker run --rm archlinux:latest /bin/echo "HELLO SYS265"`, which runs the echo command with the message HELLO SYS265 and then deletes the container it just created. I then ran `docker images` which lists the images on docker01.
 
-Allowed the required port through the firewalld by looking at `docker ps`. Saw that it was 32768/tcp and allowed that through, along with 8000 and 80. 
+Allow the required port through the firewalld by looking at `docker ps`. I saw that it was 32768/tcp and allowed that through, along with 8000 and 80. 
 
-Created a tao wordpress directory underneath /home/tao, and then a docker-compose.yaml beneath that so the path was:
+Create a tao wordpress directory underneath /home/tao, and then a docker-compose.yaml beneath that so the path was:
 
 /home/tao/tao_wp/docker-compose.yaml
 
-I edited the docker-compose.yaml to look like this:
+Edit the docker-compose.yaml to look like this:
 
 <pre>
 version '3.3'
@@ -94,7 +94,7 @@ volumes:
      db_data: {}
 </pre>
 
-Ran `docker-compose up -d` via ssh session. Once that completed, returned to command-line and ran `docker-compose up` and then opened the wordpress up on chrome as: `http://` + `docker01-tao:8000` and set everything up in there as I wished.
+Run `docker-compose up -d` via ssh session. Once that completes, return to command-line and run `docker-compose up` and then open the wordpress up on chrome as: `http://` + `docker01-tao:8000` and set everything up in there as you wish.
 
 ### Docker ###
 
