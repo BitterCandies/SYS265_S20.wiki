@@ -1,4 +1,4 @@
-# 02-27-2020 Automation with Ansible
+# [02-27-2020 Automation with Ansible](https://docs.google.com/document/d/1ykNrhiUL4oyESXiA4vv8HHijtt011yAcihW4vwhxaG4/edit?usp=sharing)
 
 Controller - .90
 Ansible01 - .91
@@ -50,4 +50,62 @@ which will only ping ansible02. Install webmin's role via `ansible-galaxy instal
 
 Execute the webmin playbook with `ansible-playbook -i inventory.txt roles/webmin.yml`. Once that completes, check the connection via chrome on mgmt01 or a different windows vm. Connect to `ansible02-tao.tao.local:10000`.
 
-I installed the geerlingguy.apache role from the ansible hub. `ansible-galaxy install geerlingyguy.apache`.
+I installed the geerlingguy.apache role from the ansible hub. `ansible-galaxy install geerlingyguy.apache`. I also wrote the playbook for the apache install under `apache.yml`
+
+<pre>
+---
+  - name: apache ansible01-tao
+    hosts: apache
+    become: true
+    vars:
+         install_utilities: true
+         firewalld_enable: true
+    roles:
+         - geerlingguy.apache
+</pre>
+
+I also edited inventory.txt so that ansible01 was under `[apache]` and then did the playbook command `ansible-playbook -i inventory.txt roles/apache.yml` and once that completed, I tested it by visiting the basic apache welcome page from ansible01's ip address.
+
+On mgmt01 go to powershell and do:
+
+`wget https://raw.githubusercontent.com/ansible/ansible/devel/examples/scripts/ConfigureRemotingForAnsible.ps1 -outfile ansible.ps1`
+
+Once that is done, run powershell as an administrator and do `Unblock-File .\ansible.ps1` and then do `.\ansible.ps1 -Verbose`. After that, edit inventory.txt on controller and add at the end:
+
+<pre>
+[windows]
+mgmt01-tao
+[windows:vars]
+ansible_user=tao.zimm-mgmtadm@tao.local
+ansible_connection=winrm
+ansible_winrm_server_cert_validation=ignore
+ansible_winrm_transport=ntlm
+ansible_windrm_port=5986
+</pre>
+
+Once that's done, test it with `ansible windows -i inventory.txt -m win_ping --ask-pass` which will then ask you for the SSH password (your mgmt01 admin password). It should return with a green success message.
+
+Create a new playbook called windows_software.yml and then put the following in it:
+
+<pre>
+---
+- name: install windows applications
+  hosts: windows
+  tasks:
+    - name: Install Firefox and 7zip
+      win_chocolatey:
+        name:
+        - firefox
+        - 7zip
+        state: present
+</pre>
+
+Run that by typing `ansible-playbook -i inventory.txt roles/windows_software.yml --ask-pass`. When it completes, you can uninstall it by editing the playbook and changing `state: present` to `state: absent`. To add notepad++, just add another name underneath -7zip and add `- notepadplusplus` and then change the state back to present and run the playbook again. Check that notepad++ is installed by going onto the windows powershell and running `C:\ProgramData\chocolatey\bin\choco.exe list --local-only`.
+
+## Ansible Commands
+
+`ansible-playbook -i inventory.txt roles/role.yml` (add --ask-pass if using the windows applications installation)
+
+`ansible-galaxy install random-role -p roles/`
+
+`ansible all -m ping -i inventory.txt`
