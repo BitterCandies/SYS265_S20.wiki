@@ -1,7 +1,9 @@
 # [02-27-2020 Automation with Ansible](https://docs.google.com/document/d/1ykNrhiUL4oyESXiA4vv8HHijtt011yAcihW4vwhxaG4/edit?usp=sharing)
 
 Controller - .90
+
 Ansible01 - .91
+
 Ansible02 - .92
 
 *Ubuntu uses sudo group, use `adduser` to create a user that has a home directory
